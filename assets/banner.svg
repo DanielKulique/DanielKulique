@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="336" viewBox="0 0 1200 336" id="still" role="img" aria-labelledby="title desc">
+  <title id="title">Daniel Kulique</title>
+  <desc id="desc">Back-end, sistemas distribuídos e IA aplicada. Terminal Linux com o monograma DK sobre uma chuva de código verde.</desc>
+  <style>
+    text { font-family: "JetBrains Mono", "DejaVu Sans Mono", "Liberation Mono", Consolas, monospace }
+    .stream { animation: fall 12s linear infinite }
+    .slow { animation-duration: 17s }
+    .fast { animation-duration: 9s }
+    .cursor { animation: blink 1.8s ease-in-out infinite }
+    @keyframes fall { to { transform: translateY(480px) } }
+    @keyframes blink { 0%, 36%, 100% { opacity: 1 } 60%, 76% { opacity: .18 } }
+    @media (max-width: 580px) {
+      #focus { display: none }
+      #shell { transform: translateY(-26px) scale(1.74) }
+      #name { transform: translate(-2px, 38px) scale(1.04) }
+    }
+    /* Use the host page's motion preference when embedded, the SVG's own when opened directly. */
+    @media (prefers-reduced-motion: reduce) {
+      #motion:not(:target) .stream, #motion:not(:target) .cursor { animation: none }
+    }
+    #still:target .stream, #still:target .cursor { animation: none }
+  </style>
+  <defs>
+    <radialGradient id="aura">
+      <stop stop-color="#063a24"/>
+      <stop offset="1" stop-color="#020605"/>
+    </radialGradient>
+    <linearGradient id="fade">
+      <stop stop-color="#020605"/>
+      <stop offset=".51" stop-color="#020605" stop-opacity=".98"/>
+      <stop offset=".61" stop-color="#020605" stop-opacity=".88"/>
+      <stop offset=".70" stop-color="#020605" stop-opacity=".15"/>
+      <stop offset=".82" stop-color="#020605" stop-opacity="0"/>
+      <stop offset="1" stop-color="#020605" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="trail" x2="0" y2="1">
+      <stop stop-color="#19eb77" stop-opacity="0"/>
+      <stop offset=".75" stop-color="#19eb77" stop-opacity=".6"/>
+      <stop offset=".93" stop-color="#44ff92" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#cbffe1"/>
+    </linearGradient>
+    <linearGradient id="phosphor" x2=".2" y2="1">
+      <stop stop-color="#beffda"/>
+      <stop offset=".35" stop-color="#60ffa2"/>
+      <stop offset="1" stop-color="#00dc69"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.15" fill="#64fbac" opacity=".14"/>
+    </pattern>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 3.5H4" stroke="#00180b" stroke-opacity=".22"/>
+    </pattern>
+
+    <!-- Three columns of hand-drawn glyphs, on a 16 px baseline. -->
+    <path id="a" d="M1 1h7v10H1zM2 10l5-8 M1 18h8l-4 5m-1-3v4l-3 3
+      M2 36l3-3v10m-3 0h6 M0 50h9l-8 9m4-4 4 4 M0 68h10M5 65v10
+      M1 81h7v10H1zM2 90l5-8 M2 97h6v10H2 M1 115h8m-4-3v10l-3 2m0-6h6"/>
+    <path id="b" d="M2 1h6L2 11h6 M0 18h9l-1 9H5m-1-11v5l-4 6
+      M1 33h7v10H1zM2 42l5-8 M2 52l3-3v10m-3 0h6 M1 65l4 3-4 3m5 3h4
+      M1 81h7M0 85h10m-4 0v3l-3 3 M0 97h10l-7 10 M1 113h7v10H1zM2 122l5-8"/>
+    <path id="c" d="M1 2h8l-1 6-5 3 M2 20l3-3v10m-3 0h6
+      M1 33h7v10H1zM2 42l5-8 M1 51h8m-8 4h6l-3 4 M4 65v7M1 68l3-3 3 3m-6 7h7
+      M1 81h7v10H1zM2 90l5-8 M2 100l3-3v10m-3 0h6 M1 112l4 5-4 6m8-11-3 11"/>
+    <pattern id="code" width="144" height="256" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#23f981" stroke-width="1.2">
+        <use xlink:href="#b" x="4" y="16" opacity=".25"/>
+        <use xlink:href="#a" x="22" y="112" opacity=".15"/>
+        <use xlink:href="#c" x="40" y="0" opacity=".26"/>
+        <use xlink:href="#a" x="58" y="64" opacity=".1"/>
+        <use xlink:href="#c" x="76" y="128" opacity=".32"/>
+        <use xlink:href="#b" x="94" y="32" opacity=".18"/>
+        <use xlink:href="#a" x="112" y="96" opacity=".28"/>
+        <use xlink:href="#c" x="130" y="16" opacity=".13"/>
+      </g>
+    </pattern>
+    <!-- A 480 px repeat keeps each loop continuous, including its tail. -->
+    <g id="rain" fill="none" stroke="url(#trail)" stroke-width="1.45">
+      <use xlink:href="#a"/>
+      <use xlink:href="#c" x="144" y="96"/>
+      <use xlink:href="#b" x="54" y="224"/>
+      <use xlink:href="#a" x="306" y="48"/>
+      <use xlink:href="#b" x="396" y="256"/>
+      <use xlink:href="#c" x="216" y="320"/>
+    </g>
+    <g id="cycle">
+      <use xlink:href="#rain" y="-480"/>
+      <use xlink:href="#rain"/>
+      <use xlink:href="#rain" y="480"/>
+    </g>
+    <!-- The open counters and diagonal cuts echo the portfolio's DK mark. -->
+    <path id="dk" fill-rule="evenodd" d="M0 0H57C107 0 123 30 123 78S107 156 57 156H0V57H35V124H54C80 124 87 110 87 78S80 32 54 32H0Z
+      M140 0H175V63L224 0H266L207 74L268 156H224L183 101L175 111V156H140Z"/>
+    <filter id="glow" x="-50%" y="-80%" width="200%" height="260%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <clipPath id="frame"><rect width="1200" height="336" rx="16"/></clipPath>
+  </defs>
+
+  <g id="motion" clip-path="url(#frame)">
+    <rect width="1200" height="336" fill="#020605"/>
+    <ellipse cx="980" cy="168" rx="510" ry="320" fill="url(#aura)"/>
+    <rect width="1200" height="336" fill="url(#dots)"/>
+    <rect x="450" width="750" height="336" fill="url(#code)"/>
+    <g transform="translate(562 -96)" opacity=".85"><use class="stream slow" xlink:href="#cycle"/></g>
+    <g transform="translate(688 -192)" opacity=".8"><use class="stream" xlink:href="#cycle"/></g>
+    <g transform="translate(796 -48)" opacity=".92"><use class="stream fast" xlink:href="#cycle"/></g>
+    <g transform="translate(886 -352)" opacity=".78"><use class="stream slow" xlink:href="#cycle"/></g>
+    <rect width="1200" height="336" fill="url(#fade)"/>
+
+    <g transform="translate(845 90)">
+      <use xlink:href="#dk" fill="#2bff84" opacity=".38" filter="url(#glow)"/>
+      <use xlink:href="#dk" fill="url(#phosphor)"/>
+      <use xlink:href="#dk" fill="url(#scan)"/>
+    </g>
+
+    <g transform="translate(60 0)">
+      <g id="shell" fill="#49ff96">
+        <text y="86" font-size="27" font-weight="bold">daniel@linux<tspan fill="#a5b9b0">:</tspan>~$</text>
+        <path class="cursor" d="M260 66h14v24h-14z"/>
+      </g>
+      <text id="name" x="-5" y="191" fill="#f2fff8" font-size="80" font-weight="bold" letter-spacing="-3">Daniel Kulique<tspan fill="#49ff96">.</tspan></text>
+      <text id="focus" y="263" font-size="24" fill="#c0d4ca">Back-end <tspan fill="#49ff96">/</tspan> Sistemas distribuídos <tspan fill="#49ff96">/</tspan> IA aplicada</text>
+    </g>
+  </g>
+</svg>
